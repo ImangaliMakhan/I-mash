@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Киелі Жерлер Географиясы</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9972A;
+    --gold-light: #F0D080;
+    --gold-pale: #FDF4DC;
+    --deep: #1A1208;
+    --brown: #5C3A1E;
+    --cream: #FAF5E8;
+    --blue-dark: #0D2B4A;
+    --blue-mid: #1A4A7A;
+    --blue-light: #4A8AB5;
+    --sky: #D6EAF5;
+    --green-dark: #1A3D1A;
+    --green-mid: #2E6B30;
+    --green-light: #5EA85E;
+    --green-pale: #E8F5E8;
+    --red-dark: #6B1A1A;
+    --red-mid: #B03030;
+    --orange: #D4681A;
+    --text: #2A1A08;
+    --text-muted: #6B5A3A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ORNAMENTAL BORDER PATTERN */
+  .ornament {
+    height: 12px;
+    background: repeating-linear-gradient(90deg,
+      var(--gold) 0px, var(--gold) 8px,
+      var(--brown) 8px, var(--brown) 16px,
+      var(--gold-light) 16px, var(--gold-light) 24px,
+      var(--brown) 24px, var(--brown) 32px);
+    opacity: 0.85;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, var(--blue-dark) 0%, var(--blue-mid) 40%, var(--brown) 100%);
+    padding: 60px 24px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(201,151,42,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(201,151,42,0.1) 0%, transparent 40%);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,151,42,0.25);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .hero h1 span {
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    color: rgba(255,255,255,0.65);
+    font-size: 15px;
+    font-weight: 300;
+    max-width: 520px;
+    margin: 0 auto 30px;
+    line-height: 1.7;
+  }
+
+  /* GEOMETRIC STAR decoration */
+  .geo-star {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 24px;
+    position: relative;
+  }
+
+  /* NAV TABS */
+  .nav-wrap {
+    background: var(--blue-dark);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .nav-tabs {
+    display: flex;
+    max-width: 960px;
+    margin: 0 auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 14px 16px;
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.55);
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    white-space: nowrap;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .tab-btn:hover {
+    color: rgba(255,255,255,0.85);
+    background: rgba(255,255,255,0.05);
+  }
+
+  .tab-btn.active {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+    background: rgba(201,151,42,0.1);
+  }
+
+  .tab-num {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 2px;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 16px 60px;
+  }
+
+  .section {
+    display: none;
+    animation: fadeUp 0.4s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION HEADER */
+  .sec-header {
+    padding: 40px 0 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .sec-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .ic-gold { background: linear-gradient(135deg, var(--gold-pale), #f0e0b0); border: 2px solid var(--gold); }
+  .ic-red { background: linear-gradient(135deg, #fde8e8, #f5c0c0); border: 2px solid var(--red-mid); }
+  .ic-green { background: linear-gradient(135deg, var(--green-pale), #c5e5c5); border: 2px solid var(--green-mid); }
+  .ic-blue { background: linear-gradient(135deg, var(--sky), #b5d5f0); border: 2px solid var(--blue-light); }
+
+  .sec-title-wrap h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    color: var(--blue-dark);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .sec-title-wrap p {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 28px;
+    border-radius: 2px;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--blue-light), var(--green-mid));
+    border-radius: 2px;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px 20px 18px;
+    border: 1px solid rgba(201,151,42,0.2);
+    transition: box-shadow 0.2s;
+  }
+
+  .timeline-item:hover {
+    box-shadow: 0 4px 20px rgba(201,151,42,0.15);
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: 22px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+
+  .timeline-era {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--blue-dark);
+    margin-bottom: 8px;
+  }
+
+  .timeline-text {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-muted);
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 22px;
+    border: 1px solid rgba(0,0,0,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+  }
+
+  .card-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-block;
+  }
+
+  .lbl-gold { background: var(--gold-pale); color: var(--brown); }
+  .lbl-red { background: #fde8e8; color: var(--red-dark); }
+  .lbl-green { background: var(--green-pale); color: var(--green-dark); }
+  .lbl-blue { background: var(--sky); color: var(--blue-dark); }
+  .lbl-orange { background: #feebd4; color: #7a3500; }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--blue-dark);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .card p {
+    font-size: 13.5px;
+    line-height: 1.72;
+    color: var(--text-muted);
+  }
+
+  /* THREAT BARS */
+  .threat-item {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    border-left: 4px solid transparent;
+  }
+
+  .threat-high { border-left-color: var(--red-mid); }
+  .threat-mid { border-left-color: var(--orange); }
+  .threat-low { border-left-color: var(--blue-light); }
+
+  .threat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .threat-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .threat-level {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .lvl-high { background: #fde8e8; color: var(--red-dark); }
+  .lvl-mid { background: #feebd4; color: #7a3500; }
+  .lvl-low { background: var(--sky); color: var(--blue-dark); }
+
+  .threat-bar-wrap {
+    background: #f0ede6;
+    border-radius: 4px;
+    height: 6px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+
+  .threat-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+  }
+
+  .bar-high { background: var(--red-mid); }
+  .bar-mid { background: var(--orange); }
+  .bar-low { background: var(--blue-light); }
+
+  .threat-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* KZ SACRED PLACES */
+  .place-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.07);
+    margin-bottom: 20px;
+    transition: box-shadow 0.2s;
+  }
+
+  .place-card:hover {
+    box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+  }
+
+  .place-header {
+    padding: 20px 22px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .place-icon-wrap {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold-pale), #f0e0b0);
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .place-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--blue-dark);
+    margin-bottom: 3px;
+  }
+
+  .place-meta {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .place-body {
+    padding: 16px 22px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-muted);
+  }
+
+  .place-tags {
+    padding: 12px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    background: #fafaf7;
+  }
+
+  .tag {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--gold-pale);
+    color: var(--brown);
+    font-weight: 600;
+  }
+
+  /* NORTHERN HEMISPHERE MAP */
+  .center-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+
+  .center-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .center-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+  }
+
+  .center-top {
+    padding: 18px 20px 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .center-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .num-blue { background: var(--sky); color: var(--blue-dark); }
+  .num-gold { background: var(--gold-pale); color: var(--brown); }
+  .num-green { background: var(--green-pale); color: var(--green-dark); }
+  .num-red { background: #fde8e8; color: var(--red-dark); }
+
+  .center-top h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--blue-dark);
+    line-height: 1.3;
+  }
+
+  .center-region {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .center-body {
+    padding: 0 20px 18px;
+    font-size: 13.5px;
+    line-height: 1.72;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(0,0,0,0.05);
+    padding-top: 14px;
+  }
+
+  .center-example {
+    margin-top: 10px;
+    background: var(--gold-pale);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--brown);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .center-example span {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    margin-top: 3px;
+    color: var(--text-muted);
+  }
+
+  /* FEATURES BOX */
+  .features-box {
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+    border-radius: 18px;
+    padding: 28px;
+    color: #fff;
+    margin-top: 28px;
+    margin-bottom: 28px;
+  }
+
+  .features-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--gold-light);
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .feat-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .feat-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.82);
+  }
+
+  .feat-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  /* SUMMARY STRIP */
+  .summary-strip {
+    background: linear-gradient(135deg, var(--gold-pale), #f0e5c0);
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 28px 0;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--brown);
+  }
+
+  .summary-strip strong {
+    color: var(--blue-dark);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  footer strong { color: var(--gold); }
+
+  /* INTRO QUOTE */
+  .intro-quote {
+    background: linear-gradient(135deg, #f7f2e8, #ede5d0);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--brown);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero { padding: 40px 16px 36px; }
+    .tab-btn { min-width: 110px; padding: 12px 10px; font-size: 12px; }
+    .tab-num { font-size: 17px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .center-cards { grid-template-columns: 1fr; }
+    .feat-list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ornament"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Географиялық зерттеу · 2025</div>
+  <h1>Киелі Жерлердің<br><span>Географиясы</span></h1>
+  <p class="hero-sub">Табиғи және діни киелі орындардың қалыптасу тарихы, қазіргі заман қауіптері, Қазақстан мысалдары және Солтүстік жарты шардың орталықтары</p>
+</div>
+
+<div class="ornament"></div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab(0)">
+      <span class="tab-num">①</span>Даму тарихы
+    </button>
+    <button class="tab-btn" onclick="showTab(1)">
+      <span class="tab-num">②</span>Қауіп факторлары
+    </button>
+    <button class="tab-btn" onclick="showTab(2)">
+      <span class="tab-num">③</span>Қазақстан мысалдары
+    </button>
+    <button class="tab-btn" onclick="showTab(3)">
+      <span class="tab-num">④</span>Солтүстік жарты шар
+    </button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SECTION 1: HISTORY -->
+  <div class="section active" id="sec0">
+    <div class="sec-header">
+      <div class="sec-icon ic-gold">🏛️</div>
+      <div class="sec-title-wrap">
+        <h2>Киелі жерлердің географиясы: даму мен қалыптасу тарихы</h2>
+        <p>Адамзат өркениетінің рухани картасы қалай жасалды</p>
+      </div>
+    </div>
+    <div class="divider"></div>
+
+    <div class="intro-quote">
+      «Жер — ата-бабаларымыздың рухы тіршілік ететін тірі кеңістік. Киелі жер дегеніміз — тек географиялық нүкте ғана емес, ол адамзаттың рухани жадысы.»
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-era">Б.з.д. 40 000 – 10 000 жыл</div>
+        <div class="timeline-title">Палеолит дәуірі: Алғашқы киелі орындар</div>
+        <div class="timeline-text">
+          Алғашқы адамдар табиғат күштерін — нөсер, жасын, жер сілкіну — құдіретті күш ретінде қабылдады. Үңгірлер (Ласко, Альтамира) — алғашқы киелі кеңістіктер болды. Биік таулар, терең бұлақтар, ерекше тастар «рухтар тұрағы» деп есептелді. Гео-рухани байланыс осы кезден бастау алды.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-era">Б.з.д. 10 000 – 3 000 жыл</div>
+        <div class="timeline-title">Неолит пен мегалит дәуірі: Тасты ғибадатханалар</div>
+        <div class="timeline-text">
+          Отырықшылыққа өту кезінде адамдар тұрақты киелі орындар салды. Стоунхендж (Англия), Гёбеклітепе (Түркия, б.з.д. 10 000 жыл) — ең ерте сәулеттік киелі кешендер. Олар астрономиялық бақылау орталықтары да болды. Жерорта теңізі аймағында ғибадатханалар пайда болды.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-era">Б.з.д. 3 000 – 500 жыл</div>
+        <div class="timeline-title">Ежелгі өркениеттер: Ұлы рухани орталықтар</div>
+        <div class="timeline-text">
+          Месопотамия, Египет, Үнді, Қытай өркениеттерінде ірі рухани орталықтар қалыптасты. Иерусалим, Варанаси, Мекке, Делфи — бірнеше мыңжылдыққа дейінгі маңызды киелі орындар. Дін мен саясат, жер мен биліктің байланысы күшейді. Киелі жерлердің географиясы мемлекеттік картаға айналды.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-era">Б.з.д. 500 – б.з. 1500</div>
+        <div class="timeline-title">Ортағасырлық кезең: Дүниежүзілік дін орталықтары</div>
+        <div class="timeline-text">
+          Ислам, Христиандық, Буддизм, Индуизм таралған сайын жаңа киелі орындар пайда болды. Қажылық жолдары (Via Francigena, Хадж жолы, Камино де Сантьяго) географиялық картаны өзгертті. Монастырьлер, мешіттер, ступалар — сауда жолдарымен қатарласа орналасты.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-era">Б.з. 1500 – қазіргі уақыт</div>
+        <div class="timeline-title">Жаңа заман: Зерттеу мен қорғау</div>
+        <div class="timeline-text">
+          ЮНЕСКО Дүниежүзілік мұра тізімі (1972) арқылы киелі жерлерді ғылыми деңгейде картаға түсіру басталды. Геосакральды география — жаңа ғылым саласы ретінде қалыптасты. Жер мен рухани мән арасындағы байланысты зерттейтін «Киелі экология» ғылымы дамыды.
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-label lbl-gold">Негізгі түрлері</span>
+        <h3>Табиғи киелі орындар</h3>
+        <p>Тауларды, бұлақтарды, орманды, мұхит жағалауларын, жанартаулар мен үңгірлерді қамтиды. Адам жаратпаған, бірақ рухани мән берілген кеңістіктер.</p>
+      </div>
+      <div class="card">
+        <span class="card-label lbl-blue">Негізгі түрлері</span>
+        <h3>Антропогендік киелі орындар</h3>
+        <p>Адам қолымен салынған ғибадатханалар, зираттар, монастырьлер, мешіттер, шіркеулер. Тарихи және мәдени рухани орталықтар.</p>
+      </div>
+      <div class="card">
+        <span class="card-label lbl-green">Негізгі түрлері</span>
+        <h3>Аралас (гибридтік) орындар</h3>
+        <p>Табиғи ортасы сақталған, бірақ адам бейнесін де иеленген жерлер. Мысалы: Ганг өзені, Фудзи тауы, Ата-Бейіт кешені.</p>
+      </div>
+    </div>
+
+    <div class="summary-strip">
+      <strong>Тұжырым:</strong> Киелі жерлердің географиясы — адамзат тарихымен бірге өсіп-өркендеген рухани карта. Алғашқы үңгірлерден бүгінгі ЮНЕСКО мұра объектілеріне дейін созылатын бұл жол адамның жермен, табиғатпен және ғарышпен байланысын бейнелейді. Киелі жер — тек нүкте емес, ол — тірі тарих.
+    </div>
+  </div>
+
+  <!-- SECTION 2: THREATS -->
+  <div class="section" id="sec1">
+    <div class="sec-header">
+      <div class="sec-icon ic-red">⚠️</div>
+      <div class="sec-title-wrap">
+        <h2>Қазіргі заманда табиғи киелі жерлерді қиындататын факторлар</h2>
+        <p>Рухани мұраны жойып жатқан заманауи қауіптер</p>
+      </div>
+    </div>
+    <div class="divider"></div>
+
+    <div class="intro-quote">
+      «Табиғи киелі жерлер бүгін кемінде үш жақтан қысымды сезінеді: экономикалық даму, климат өзгерісі және мәдени маргинализация. Бұлар бір-бірімен тығыз байланысты.»
+    </div>
+
+    <div class="threat-item threat-high">
+      <div class="threat-top">
+        <span class="threat-name">🌡️ Климаттық өзгеріс</span>
+        <span class="threat-level lvl-high">ЖОҒАРЫ ҚАУІП</span>
+      </div>
+      <div class="threat-bar-wrap"><div class="threat-bar bar-high" style="width:90%"></div></div>
+      <div class="threat-desc">Мұздықтардың еруі, теңіз деңгейінің көтерілуі, жер сілкінісі мен су тасқыны киелі жерлерді физикалық жоюда. Мысалы: Гималай мен Альп тауларындағы бұлақтар тартылуда, Тынық мұхит аралдарындағы рухани орындар су астында қалуда. Климат өзгерісі — ең кең ауқымды қауіп.</div>
+    </div>
+
+    <div class="threat-item threat-high">
+      <div class="threat-top">
+        <span class="threat-name">🏗️ Индустрияландыру мен құрылыс</span>
+        <span class="threat-level lvl-high">ЖОҒАРЫ ҚАУІП</span>
+      </div>
+      <div class="threat-bar-wrap"><div class="threat-bar bar-high" style="width:85%"></div></div>
+      <div class="threat-desc">Кен өндіру, бөгет салу, жол тарту, қалалық кеңею — табиғи киелі жерлерді тікелей жояды. Австралиядағы Джукукурпа аборигендерінің жерлері тау-кен компаниялары тарапынан бұзылды. Үндістандағы Наммамигі Ганга жобасы бірқатар киелі жерлерге зиян тигізді.</div>
+    </div>
+
+    <div class="threat-item threat-high">
+      <div class="threat-top">
+        <span class="threat-name">👥 Туризмнің шамадан тыс дамуы</span>
+        <span class="threat-level lvl-high">ЖОҒАРЫ ҚАУІП</span>
+      </div>
+      <div class="threat-bar-wrap"><div class="threat-bar bar-high" style="width:80%"></div></div>
+      <div class="threat-desc">Бақылаусыз туризм киелі орындардың рухани атмосферасын жояды. Непалдағы Эверест базалық лагері, Перудағы Мачу-Пикчу, Грециядағы Афон тауы — бәрі де туристік ағынның зиянынан зардап шегуде. Физикалық бүліну, шу ластануы, мәдени десакрализация туындайды.</div>
+    </div>
+
+    <div class="threat-item threat-mid">
+      <div class="threat-top">
+        <span class="threat-name">💧 Су ресурстарының тартылуы</span>
+        <span class="threat-level lvl-mid">ОРТАША ҚАУІП</span>
+      </div>
+      <div class="threat-bar-wrap"><div class="threat-bar bar-mid" style="width:70%"></div></div>
+      <div class="threat-desc">Киелі бұлақтар, өзендер мен көлдер — рухани орындардың жүрегі. Аралдың тартылуы — бүкіл Орта Азияда ондаған киелі алқаптың жоғалуына себеп болды. Иордан өзені, Ганг өзені — ластану мен су тапшылығынан зардап шегуде.</div>
+    </div>
+
+    <div class="threat-item threat-mid">
+      <div class="threat-top">
+        <span class="threat-name">🌐 Жаһандану мен секуляризация</span>
+        <span class="threat-level lvl-mid">ОРТАША ҚАУІП</span>
+      </div>
+      <div class="threat-bar-wrap"><div class="threat-bar bar-mid" style="width:65%"></div></div>
+      <div class="threat-desc">Дінсізденудің өсуі мен тұтыну мәдениетінің таралуы жергілікті рухани дәстүрлерді маргинализацияға ұшыратады. Жастар ата-бабалар жерін тастай отырып, қалаларға қоныс аударуда. Ауызша берілетін рухани білім үзілуде — бұл орындардың «сіртқан жері» жоғалуда.</div>
+    </div>
+
+    <div class="threat-item threat-low">
+      <div class="threat-top">
+        <span class="threat-name">⚔️ Саяси конфликттер</span>
+        <span class="threat-level lvl-low">СИТУАЦИЯЛЫҚ</span>
+      </div>
+      <div class="threat-bar-wrap"><div class="threat-bar bar-low" style="width:55%"></div></div>
+      <div class="threat-desc">Соғыс пен этникалық шиеленіс кезінде киелі жерлер мақсатты түрде бұзылады. Сирия, Ирак, Афганистандағы тарихи киелі кешендер жойылды. Ядролық сынақ полигондары (мысалы, Маршалл аралдары) жергілікті халықтың рухани жерлерін радиация жойды.</div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-label lbl-red">Шешім жолдары</span>
+        <h3>Заңнамалық қорғау</h3>
+        <p>ЮНЕСКО мұра мәртебесі, ұлттық заңдар, жергілікті халықтардың жер құқықтары — киелі орындарды заңды тұрғыдан қорғаудың негізгі тетіктері.</p>
+      </div>
+      <div class="card">
+        <span class="card-label lbl-green">Шешім жолдары</span>
+        <h3>Қоғамдық қатысу</h3>
+        <p>Жергілікті қауымдастықтарға киелі жерлерді басқару құқығын беру — ең тиімді қорғау тәсілі. Байырғы халықтар өз жерлерінің ең жақсы қорғаушылары.</p>
+      </div>
+      <div class="card">
+        <span class="card-label lbl-blue">Шешім жолдары</span>
+        <h3>Экотуризмді дамыту</h3>
+        <p>Бақылауланған, сыйлы туризм экономикалық пайда беріп, қорғауға ынта туғызады. Бірақ туристер санын шектеу — міндетті шарт.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: KAZAKHSTAN -->
+  <div class="section" id="sec2">
+    <div class="sec-header">
+      <div class="sec-icon ic-green">🌿</div>
+      <div class="sec-title-wrap">
+        <h2>Қазақстандағы табиғи киелі орындар</h2>
+        <p>Ұлы даланың рухани картасы — жасыл, тасты, судай таза</p>
+      </div>
+    </div>
+    <div class="divider"></div>
+
+    <div class="intro-quote">
+      «Қазақ халқы үшін табиғат тек пейзаж емес — ол Тәңірмен тікелей байланыс орны. Биік тау, ашық дала, ағын бұлақ — бәрі де Ата-Бабаның рухы демалатын киелі кеңістіктер.»
+    </div>
+
+    <div class="place-card">
+      <div class="place-header">
+        <div class="place-icon-wrap">🏔️</div>
+        <div>
+          <h3>Хан Тәңірі тауы</h3>
+          <div class="place-meta">Шығыс Қазақстан · Тянь-Шань тізбегі · 7 010 м</div>
+        </div>
+      </div>
+      <div class="place-body">
+        Хан Тәңірі — «Аспанның Ханы» деп аударылады, бұл атауы тауды тек географиялық нысан емес, Тәңіршілдіктің ең жоғары рухани нүктесі ретінде белгілейді. Түркі халықтарының космологиясында бұл тау — жер мен аспанның түйіскен жері. Ежелден бері ру басылары мен бақсы-балгерлер осы тауға қарап дұға оқыған, ал оның басына шығу — қасиетті іс саналған. Тауды қоршаған мұздықтар мен аспан түсті шатқалдар рухани жүктеменің физикалық бейнесі сияқты.
+      </div>
+      <div class="place-tags">
+        <span class="tag">Тәңіршілдік</span>
+        <span class="tag">Тянь-Шань</span>
+        <span class="tag">Рухани шың</span>
+        <span class="tag">Табиғи мұра</span>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-header">
+        <div class="place-icon-wrap">🌊</div>
+        <div>
+          <h3>Балқаш көлі</h3>
+          <div class="place-meta">Балқаш-Алакөл ойпаты · Орталық Қазақстан</div>
+        </div>
+      </div>
+      <div class="place-body">
+        Балқаш — жартысы тұщы, жартысы тұзды — бұл бірегей физикалық қасиет оны ерте заманнан «екі дүниенің шекарасы» — тіршілік пен өлімнің, жер мен судың, батыс пен шығыстың тоғысатын жері ретінде сипатталды. Жергілікті аңыздарда Балқаш жағасы — ата-бабалар рухы демалатын, арулар ойнайтын орын. Балық аулаушы халықтар суға алдымен ұнды шашып, кейін аулайтын болған — сыйыну рәсімі ретінде.
+      </div>
+      <div class="place-tags">
+        <span class="tag">Сакральды гидрология</span>
+        <span class="tag">Аңыздар орны</span>
+        <span class="tag">Еуразиялық мәдениет</span>
+        <span class="tag">Экожүйе</span>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-header">
+        <div class="place-icon-wrap">🪨</div>
+        <div>
+          <h3>Тамғалы тас</h3>
+          <div class="place-meta">Алматы облысы · ЮНЕСКО мұрасы · Б.з.д. II мыңжылдық</div>
+        </div>
+      </div>
+      <div class="place-body">
+        Іле-Алатау баурайындағы шатқалда орналасқан Тамғалы — бес мыңжылдық тарихы бар ашық аспан асты ғибадатханасы. Мұнда 5 000-нан астам петроглиф — жануарлар, адамдар, күн символдары, ғарыштық бейнелер сақталған. Тастарға қашалған «Күн басты адамдар» бейнесі — Тәңіршілдіктің ертедегі визуалды тілі. Жыл сайын ғалымдар мен зерттеушілер Орта Азияның рухани тарихын осы тастардан оқиды.
+      </div>
+      <div class="place-tags">
+        <span class="tag">ЮНЕСКО</span>
+        <span class="tag">Петроглифтер</span>
+        <span class="tag">Тәңіршілдік</span>
+        <span class="tag">Бронза дәуірі</span>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-header">
+        <div class="place-icon-wrap">🌲</div>
+        <div>
+          <h3>Баянауыл таулары</h3>
+          <div class="place-meta">Павлодар облысы · Дала сілемдері</div>
+        </div>
+      </div>
+      <div class="place-body">
+        Ұлы даладан кенеттен шыға келетін Баянауыл — қазақ рухани географиясының феноменальды нүктесі. «Баян» сөзі «бай, мол» деген мағынада, ал «ауыл» — тіршілік ортасы. Мұндағы Жасыбай, Торайғыр, Сабындыкөл көлдері — жергілікті халық суларына емдік және рухани қасиет берген. Маусым пен Дүйсен тауларының аралығы — бақсылар дарынын ашу орны деп есептелген. Мұнда өсетін ерекше қылқан ағаш орманы даладан бөлек микроклимат жасайды.
+      </div>
+      <div class="place-tags">
+        <span class="tag">Дала экосистемасы</span>
+        <span class="tag">Бақсылық дәстүр</span>
+        <span class="tag">Емдік сулар</span>
+        <span class="tag">Дала оазис</span>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-header">
+        <div class="place-icon-wrap">🏜️</div>
+        <div>
+          <h3>Маңғыстау — Бекет-Ата мазары аймағы</h3>
+          <div class="place-meta">Маңғыстау облысы · Ғасырлар бойы зиярат орны</div>
+        </div>
+      </div>
+      <div class="place-body">
+        Маңғыстаудың тасты, шөлейт пейзажы — бізге өзгеше киелі кеңістікті ұсынады: жердің ең аяусыз тұсында рухани тереңдіктің ең ұлы мектебі орналасқан. Бекет-Ата — XVIII ғасырдағы ұлы дін ғұламасы, ол осы шөлде қазылған үңгір мешіттерде ілім берді. Бүгінде жыл сайын 1 миллионнан астам зиярат қылушы Маңғыстауға келеді. Айрықша — бүкіл аймақтың өзі (шатқалдар, шоқылар, «ақ мешіттер» жыныс тасы) табиғи киелі кеңістік ретінде қабылданады.
+      </div>
+      <div class="place-tags">
+        <span class="tag">Зиярат орны</span>
+        <span class="tag">Үңгір мешіт</span>
+        <span class="tag">Шөл рухы</span>
+        <span class="tag">Тірі дәстүр</span>
+      </div>
+    </div>
+
+    <div class="summary-strip">
+      <strong>Жалпы сипаттама:</strong> Қазақстандың киелі табиғат орындары — дала, тау, шөл, су — төрт стихияның барлығын да қамтиды. Оларды біріктіретін нәрсе: адам мен табиғаттың, уақыт пен мәңгіліктің тоғысу нүктесі болу. Тәңіршілдік дүниетанымы бойынша жер — қасиетті, оны сыйлаған адам — рухани бай.
+    </div>
+  </div>
+
+  <!-- SECTION 4: NORTHERN HEMISPHERE -->
+  <div class="section" id="sec3">
+    <div class="sec-header">
+      <div class="sec-icon ic-blue">🌍</div>
+      <div class="sec-title-wrap">
+        <h2>Солтүстік жарты шардың діни киелі орталықтары</h2>
+        <p>Орналасу ерекшеліктері мен географиялық заңдылықтары</p>
+      </div>
+    </div>
+    <div class="divider"></div>
+
+    <div class="intro-quote">
+      «Солтүстік жарты шарда дүниежүзілік діндердің 95%-ы пайда болды. Бұл кездейсоқ емес — Еуразия мен Таяу Шығыс — адамзаттың рухани колыбелі.»
+    </div>
+
+    <div class="features-box">
+      <h3>Солтүстік жарты шардың орналасу географиялық заңдылықтары</h3>
+      <ul class="feat-list">
+        <li><span class="feat-dot"></span>Ірі өзен аңғарлары мен өркениет орталықтарының үстінде шоғырланған</li>
+        <li><span class="feat-dot"></span>30°–60° солтүстік ендікте — ең тығыз рухани кластер</li>
+        <li><span class="feat-dot"></span>Су ресурстары мен жер байлығы жоғары аймақтармен сәйкеседі</li>
+        <li><span class="feat-dot"></span>Тау жоталары (Гималай, Альп, Кавказ) діни шекаралар рөлін атқарды</li>
+        <li><span class="feat-dot"></span>Сауда жолдары (Жібек жолы) бойында рухани орталықтар тізбегі пайда болды</li>
+        <li><span class="feat-dot"></span>Климаттық «жайлылық белдеуі» — адам өркениеті мен рухани ізденістің алаңы</li>
+      </ul>
+    </div>
+
+    <div class="center-cards">
+
+      <div class="center-card">
+        <div class="center-top">
+          <div class="center-num num-gold">I</div>
+          <div>
+            <div class="center-region">Таяу Шығыс</div>
+            <h3>Иерусалим — Үш діннің киелі орталығы</h3>
+          </div>
+        </div>
+        <div class="center-body">
+          Иерусалим — ислам, христиандық және иудаизм үшін бірдей маңызды жердегі жалғыз қала. Ол 31°47' с.е., 35°13' ш.б. координатында орналасқан. Мерказилік орналасуы — Африка, Еуропа, Азия материктерінің тоғысқан нүктесіне жақын болуы — оның рухани маңызын еселеді. Жыл бойы 3 миллионнан астам қажы келеді.
+          <div class="center-example">
+            🕌 Аль-Акса мешіті, ✝️ Киелі Мазар шіркеуі, ✡️ Жылау Қабырғасы
+            <span>Бір қалада үш дүниежүзілік дін орталасқан жалғыз нүкте</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="center-card">
+        <div class="center-top">
+          <div class="center-num num-blue">II</div>
+          <div>
+            <div class="center-region">Оңтүстік Азия</div>
+            <h3>Варанаси — Индуизм мен буддизмнің қайнар көзі</h3>
+          </div>
+        </div>
+        <div class="center-body">
+          Ганг өзенінің жағасындағы Варанаси — адамзаттың үзіліссіз мекендеген ең ежелгі қаласы (б.з.д. XI ғасыр). 25°18' с.е. Мұнда Ганг оңтүстіктен солтүстікке қарай ағады — бұл гидрологиялық аномалия оны «өлімді жеңетін» жер деп таниды. Будда Ганняның алғашқы уағызы осы маңда (Сарнатхта) айтылды.
+          <div class="center-example">
+            🔥 Маникарника Гхат — ең қасиетті кремация орны
+            <span>Тәулігіне 300-дан астам тән жағылады, жыл бойы толмайтын рухани ағын</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="center-card">
+        <div class="center-top">
+          <div class="center-num num-red">III</div>
+          <div>
+            <div class="center-region">Арабия жартыаралы</div>
+            <h3>Мекке — Исламның географиялық жүрегі</h3>
+          </div>
+        </div>
+        <div class="center-body">
+          Мекке — 21°25' с.е. Хиджаз тауларының арасында орналасқан. Бұл орын ислам дінінде «Умм аль-Кура» — «Қалалардың анасы» деп аталады. Жыл сайын 2-3 миллион адам Хадж сапарын жасайды — бұл дүниежүзіндегі ең ірі рухани жиын. Орны — Африка мен Азиядан, Еуропадан бірдей алыстықта орналасқан.
+          <div class="center-example">
+            🕋 Кааба — мұсылмандар намаз оқыған кезде бұрылатын нүкте
+            <span>Жер шарының геометриялық орталығына ең жақын деп есептелетін дін орталығы</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="center-card">
+        <div class="center-top">
+          <div class="center-num num-green">IV</div>
+          <div>
+            <div class="center-region">Шығыс Азия</div>
+            <h3>Лхаса — Тибет буддизмінің рухани астанасы</h3>
+          </div>
+        </div>
+        <div class="center-body">
+          Лхаса — «Құдайлар жері» — 3 650 м биіктікте, 29°39' с.е. орналасқан. Гималай қырқасының сыртқы дүниеден оқшаулануы Тибетті ғасырлар бойы рухани «хронотоп» — уақыт пен кеңістіктің ерекше аймағына айналдырды. Потала сарайы — теңіз деңгейінен ең биік орналасқан тарихи зәулім ғимарат.
+          <div class="center-example">
+            🏯 Потала сарайы — 13 қабат, 1000 бөлме, XVII ғасыр
+            <span>Биіктік — рухани биліктің физикалық символы; аспанға жақын болу — Буддаға жақын болу</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="center-card">
+        <div class="center-top">
+          <div class="center-num num-gold">V</div>
+          <div>
+            <div class="center-region">Батыс Еуропа</div>
+            <h3>Рим — Христиандықтың Батыс орталығы</h3>
+          </div>
+        </div>
+        <div class="center-body">
+          Рим — 41°54' с.е. Тибр өзенінің жағасында орналасқан. Ежелгі дуниенің саяси астанасы кейіннен христиандықтың рухани орталығына айналды. Бұл «сакральды мирас» феномені — кімде-кім саяси билікте болса, сол жер рухани орталыққа айналады деген тарихи заңдылықты дәлелдейді. Папа тағы — 1500 жылдан астам дүниежүзілік маңыздылығын сақтады.
+          <div class="center-example">
+            ⛪ Рим — 900-ден астам шіркеу, катакомбалар, Ватикан мемлекеті
+            <span>«Мәңгілік қала» — тарих, дін және саясат бірігетін жер</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="center-card">
+        <div class="center-top">
+          <div class="center-num num-blue">VI</div>
+          <div>
+            <div class="center-region">Орталық Азия</div>
+            <h3>Түркістан — Қазақстанның рухани астанасы</h3>
+          </div>
+        </div>
+        <div class="center-body">
+          Түркістан — 43°18' с.е. Жібек жолының бойында орналасқан. Ахмет Иасауи кесенесі (XIV ғасыр, Тимур бұйрығымен салынған) — Орта Азиядағы ең ірі рухани архитектура. «Бір рет Түркістанға барсаң, үш рет Меккеге барғанмен тең» деген қазақ нақылы оның маңызын айқындайды. ЮНЕСКО мұрасы.
+          <div class="center-example">
+            🌟 Ахмет Иасауи кесенесі — 39 м биіктік, ең ірі тимурид кесенесі
+            <span>Жыл сайын жүздеген мың зиярат қылушы Түркістанға — «Кіші Мекке» — сапар шегеді</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="summary-strip">
+      <strong>Орналасу ерекшеліктерінің тұжырымы:</strong> Солтүстік жарты шарда діни киелі орталықтар кездейсоқ емес, белгілі бір заңдылықтарға бағынады: 1) өркениет бесіктері — өзен аңғарлары мен сауда жолдары бойында; 2) географиялық «тоғысу нүктелері» — материктер, климат белдеулері шекарасында; 3) биіктік символизмі — таулар рухани асу ретінде; 4) су символизмі — өзен, теңіз, бұлақ жанында. Жалпы алғанда, солтүстік жарты шардың 30°–60° с.е. белдеуі — рухани өркениеттің негізгі «коридоры» болып табылады.
+    </div>
+  </div>
+
+</div>
+
+<div class="ornament"></div>
+
+<footer>
+  <strong>Киелі Жерлер Географиясы</strong> · Географиялық зерттеу платформасы · 2025
+</footer>
+
+<script>
+  function showTab(idx) {
+    document.querySelectorAll('.section').forEach((s, i) => {
+      s.classList.toggle('active', i === idx);
+    });
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+      b.classList.toggle('active', i === idx);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Animate threat bars on load
+  window.addEventListener('load', function() {
+    setTimeout(() => {
+      document.querySelectorAll('.threat-bar').forEach(bar => {
+        const w = bar.style.width;
+        bar.style.width = '0';
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => { bar.style.width = w; });
+        });
+      });
+    }, 300);
+  });
+
+  // Re-animate bars when switching to tab 2
+  const origShow = window.showTab;
+  window.showTab = function(idx) {
+    origShow(idx);
+    if (idx === 1) {
+      setTimeout(() => {
+        document.querySelectorAll('.threat-bar').forEach(bar => {
+          const w = bar.getAttribute('data-w') || bar.style.width;
+          bar.setAttribute('data-w', w);
+          bar.style.transition = 'none';
+          bar.style.width = '0';
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              bar.style.transition = 'width 1s ease';
+              bar.style.width = w;
+            });
+          });
+        });
+      }, 100);
+    }
+  };
+</script>
+</body>
+</html>
